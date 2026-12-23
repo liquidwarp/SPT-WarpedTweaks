@@ -1,0 +1,27 @@
+<Project>
+    <PropertyGroup>
+        <_SPTLocalProps>$([MSBuild]::GetPathOfFileAbove('SPT.5.0.local.props'))</_SPTLocalProps>
+    </PropertyGroup>
+    <Import Project="$(_SPTLocalProps)" Condition="'$(SPTPath)' == '' and '$(_SPTLocalProps)' != ''" />
+
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <Authors>Liquidwarp</Authors>
+        <ModName>WarpedTushonka</ModName>
+        <ModGuidPrefix>net.liquidwarp</ModGuidPrefix>
+        <Version>0.1.0</Version>
+        <ServerSPTVersion>~5.0.0</ServerSPTVersion>
+        <ClientSPTVersion>~5.0.0</ClientSPTVersion>
+        <Product>$(ModName)</Product>
+        <RootNamespace>$(Authors).$(MSBuildProjectName)</RootNamespace>
+        <AssemblyName>$(Authors)-$(MSBuildProjectName)</AssemblyName>
+        <ModGuid>$(ModGuidPrefix).$(ModName.ToLowerInvariant())</ModGuid>
+        <ReleaseDir>$(MSBuildThisFileDirectory)releases\$(Authors)-$(ModName)-$(Version)</ReleaseDir>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+        <DebugType>None</DebugType>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+    </PropertyGroup>
+</Project>

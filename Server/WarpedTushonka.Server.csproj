@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <ModDir>SPT_Runtime\user\mods\$(Authors)-$(ModName)</ModDir>
+        <InstallMod Condition="'$(InstallServerMod)' == 'True'">True</InstallMod>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="settings.json" CopyToOutputDirectory="PreserveNewest" />
+        <InternalsVisibleTo Include="Liquidwarp-WarpedTushonka.Tests" />
+    </ItemGroup>
+
+    <Import Project="ServerReferences.props" />
+
+    <Target Name="CopyServerSettings" AfterTargets="Build">
+        <Copy SourceFiles="settings.json" DestinationFolder="$(ReleaseDir)\$(ModDir)" Condition="'$(PackageRelease)' == 'True'" />
+        <Copy SourceFiles="settings.json" DestinationFolder="$(SPTPath)\$(ModDir)"
+              Condition="'$(InstallMod)' == 'True' and !Exists('$(SPTPath)\$(ModDir)\settings.json')" />
+    </Target>
+</Project>

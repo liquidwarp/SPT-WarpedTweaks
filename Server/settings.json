@@ -1,0 +1,23 @@
+{
+  "pistolsInPrimarySlots": true,
+  "smgsInHolster": true,
+  "fasterMagazineLoading": true,
+  "fasterMagazineUnloading": true,
+  "fasterExamination": true,
+  "infiniteKeys": true,
+  "infiniteKeycards": true,
+  "infiniteAirFilters": true,
+  "infiniteFuel": true,
+  "instantConstruction": true,
+  "instantProduction": true,
+  "removeHideoutFirRequirements": true,
+  "removeQuestFirRequirements": true,
+  "fasterQuestPlanting": true,
+  "disableSkillFatigue": true,
+  "keepQuestItemsOnDeath": true,
+  "longerRaids": true,
+  "defaultExtractsFromAnySide": true,
+  "paidCoopExtracts": true,
+  "coopExtractRoubles": 5000,
+  "fasterCarExtracts": true
+}
