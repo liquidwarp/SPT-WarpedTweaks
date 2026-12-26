@@ -9,7 +9,8 @@ namespace Liquidwarp.WarpedTushonka.Server;
 
 [Injectable(TypePriority = OnLoadOrder.PostLoad)]
 public sealed class Mod(ModHelper mods, GlobalTable globals, TemplateTable templates, ItemBaseClassService classes,
-    HideoutTable hideout, LocationTable locations, InRaidConfig raids, LostOnDeathConfig death, QuestConfig quests) : IOnLoad
+    HideoutTable hideout, LocationTable locations, InRaidConfig raids, LostOnDeathConfig death, QuestConfig quests,
+    BotTable bots) : IOnLoad
 {
     public Task OnLoadAsync(CancellationToken ct = default)
     {
@@ -27,6 +28,7 @@ public sealed class Mod(ModHelper mods, GlobalTable globals, TemplateTable templ
         if (settings.InstantProduction)
             InstantProductionPatch.EnableFor(hideout.Production);
         Tweaks.ApplyQuests(templates, quests, settings);
+        Tweaks.ApplyBotHealth(bots, settings);
 
         foreach (var location in locations.GetDictionary().Values)
             if (location?.Base is { } map)

@@ -20,6 +20,15 @@ internal static class ServerData
 
     public static T Read<T>(string file) => Json.DeserializeFromFile<T>(Path.Combine(Data, file))!;
 
+    public static T Snapshot<T>(T value) => Json.Deserialize<T>(Json.Serialize(value))!;
+
+    public static BotTable ReadBots() => new()
+    {
+        Types = Directory.EnumerateFiles(Path.Combine(Data, "database/bots/types"), "*.json")
+            .ToDictionary(path => Path.GetFileNameWithoutExtension(path), path => Read<BotType?>(path)),
+        Base = null!, Core = null!
+    };
+
     public static HideoutTable ReadHideout() => new()
     {
         Settings = Read<HideoutSettingsBase>("database/hideout/settings.json"),
@@ -38,5 +47,5 @@ internal static class ServerData
     public static Mod CreateMod(TemplateTable templates, LostOnDeathConfig death, InRaidConfig raids, HideoutTable? hideout = null) =>
         new(new ModHelper(null!, Json), Read<GlobalTable>("database/globals.json"), templates,
             new ItemBaseClassService(null!, templates, null!), hideout ?? ReadHideout(), Activator.CreateInstance<LocationTable>(),
-            raids, death, Read<QuestConfig>("configs/quest.json"));
+            raids, death, Read<QuestConfig>("configs/quest.json"), new BotTable { Types = [], Base = null!, Core = null! });
 }

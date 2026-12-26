@@ -4,6 +4,7 @@ using NUnit.Framework;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Items;
+using Roles = SPTarkov.Server.Core.Constants.Roles;
 using Settings = Liquidwarp.WarpedTushonka.Server.Settings;
 using static Liquidwarp.WarpedTushonka.Tests.ServerData;
 
@@ -43,6 +44,28 @@ public class ServerTests
         });
 
         Assert.That(config, Is.EqualTo(expected));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void BotHealthOnlyReplacesBodyPartPresetsWhenEnabled(bool enabled)
+    {
+        var bots = ReadBots();
+        var originals = Snapshot(bots.Types.ToDictionary(p => p.Key, p => p.Value!.BotHealth));
+        var pmc = originals[Roles.PmcUsec].BodyParts.Single();
+        Assert.That(originals[Roles.PmcBear].BodyParts.Single(), Is.EqualTo(pmc));
+        Assert.That(originals.Values.Any(h => h.BodyParts.Count() > 1), Is.True);
+
+        Tweaks.ApplyBotHealth(bots, new Settings { PmcHealthForAllBots = enabled });
+
+        foreach (var (role, original) in originals)
+        {
+            var health = bots.Types[role]!.BotHealth;
+            Assert.That(health.BodyParts, Is.EqualTo(enabled ? new[] { pmc } : original.BodyParts), role);
+            Assert.That(health.Energy, Is.EqualTo(original.Energy), role);
+            Assert.That(health.Hydration, Is.EqualTo(original.Hydration), role);
+            Assert.That(health.Temperature, Is.EqualTo(original.Temperature), role);
+        }
     }
 
     [TestCase(false, false)]

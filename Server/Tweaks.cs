@@ -53,6 +53,27 @@ internal static class Tweaks
         }
     }
 
+    public static void ApplyBotHealth(BotTable bots, Settings settings)
+    {
+        if (!settings.PmcHealthForAllBots) return;
+
+        // SPT rolls one preset per spawn. Give each role its own fixed PMC preset.
+        foreach (var bot in bots.Types.Values)
+            if (bot?.BotHealth is { } health)
+                health.BodyParts = [CreatePmcBodyParts()];
+    }
+
+    private static BodyPart CreatePmcBodyParts() => new()
+    {
+        Head = new(35, 35),
+        Chest = new(85, 85),
+        Stomach = new(70, 70),
+        LeftArm = new(60, 60),
+        RightArm = new(60, 60),
+        LeftLeg = new(65, 65),
+        RightLeg = new(65, 65)
+    };
+
     public static void ApplyHideout(HideoutTable hideout, Settings settings)
     {
         if (settings.InfiniteAirFilters) hideout.Settings.AirFilterUnitFlowRate = 0;

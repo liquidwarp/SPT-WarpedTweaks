@@ -22,6 +22,7 @@ internal sealed record Settings
     public bool FasterQuestPlanting { get; init; } = true;
     public bool DisableSkillFatigue { get; init; } = true;
     public bool KeepQuestItemsOnDeath { get; init; } = true;
+    public bool PmcHealthForAllBots { get; init; } = true;
     public bool LongerRaids { get; init; } = true;
     public bool DefaultExtractsFromAnySide { get; init; } = true;
     public bool PaidCoopExtracts { get; init; } = true;

@@ -15,6 +15,7 @@
   "fasterQuestPlanting": true,
   "disableSkillFatigue": true,
   "keepQuestItemsOnDeath": true,
+  "pmcHealthForAllBots": true,
   "longerRaids": true,
   "defaultExtractsFromAnySide": true,
   "paidCoopExtracts": true,
