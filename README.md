@@ -1,6 +1,6 @@
 # WarpedTushonka
 
-Personal SPT gameplay tweaks.
+Personal gameplay tweaks for SPT.
 
 ## Credits
 

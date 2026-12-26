@@ -14,9 +14,9 @@ internal static class InfiniteSupplies
     {
         if (cell._consumer is not Il2CppObjectBase consumer) return false;
         if (consumer.TryCast<GeneratorBehaviour>() is { } generator)
-            return generator.ResourceConsumer._consumption == 0f;
+            return generator.ResourceConsumer.Consumption == 0f;
         return consumer.TryCast<AirFilteringUnitBehaviour>() is { } filter
-            && filter.ResourceConsumer._consumption == 0f;
+            && filter.ResourceConsumer.Consumption == 0f;
     }
 
     // IsOn publishes StateChanged synchronously for zero consumption. Remember the switch
@@ -31,7 +31,7 @@ internal static class InfiniteSupplies
     // Work also treats zero consumption as powered. Other producers can legitimately run empty.
     public static bool StopIfEmpty(ResourceConsumer consumer)
     {
-        if (consumer._consumption != 0f || consumer.TotalResourceCountLeft > 0) return false;
+        if (consumer.Consumption != 0f || consumer.TotalResourceCountLeft > 0) return false;
         if (consumer.IsWorking) consumer.IsWorking = false;
         return true;
     }
